@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-night text-ink font-sans font-light antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  ::selection {
+    @apply bg-gold text-night;
+  }
+}
+
+@layer components {
+  /* small-caps tracked label */
+  .eyebrow {
+    @apply font-sans text-xs tracking-[0.42em] uppercase text-gold;
+  }
+
+  /* hairline rule with centre diamond */
+  .rule {
+    @apply inline-flex items-center gap-3.5 text-gold;
+  }
+  .rule::before,
+  .rule::after {
+    content: '';
+    @apply h-px w-14;
+    background: linear-gradient(90deg, transparent, theme('colors.gold.DEFAULT'));
+  }
+  .rule::after {
+    background: linear-gradient(90deg, theme('colors.gold.DEFAULT'), transparent);
+  }
+  .rule .diamond {
+    @apply h-[5px] w-[5px] rotate-45 bg-gold;
+  }
+
+  /* buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 font-sans text-[12.5px]
+      tracking-[0.22em] uppercase px-[34px] py-4 border border-gold text-gold
+      transition-all duration-[400ms] ease-lux cursor-pointer;
+  }
+  .btn:hover {
+    @apply bg-gold text-night;
+  }
+  .btn--solid {
+    @apply bg-gold text-night;
+  }
+  .btn--solid:hover {
+    @apply bg-gold-bright border-gold-bright;
+  }
+
+  /* animated underline nav link */
+  .navlink {
+    @apply relative text-xs tracking-[0.2em] uppercase text-muted transition-colors duration-300 hover:text-ink;
+  }
+  .navlink::after {
+    content: '';
+    @apply absolute left-0 -bottom-1.5 h-px w-0 bg-gold transition-all duration-[400ms] ease-lux;
+  }
+  .navlink:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* subtle film-grain dots for the hero */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
