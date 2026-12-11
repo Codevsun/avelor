@@ -301,7 +301,7 @@ function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4 pt-7">
           <div className="text-[0.9rem] text-muted">
-            Founded by <strong className="font-normal text-ink">Norah Alhamid</strong> · <strong className="font-normal text-ink">Nasibah Almulhim</strong> · <strong className="font-normal text-ink">Haya Alshagawi</strong>
+            Founded by <strong className="font-normal text-ink">Haya Alshagawi</strong> · <strong className="font-normal text-ink">Norah Alhamid</strong> · <strong className="font-normal text-ink">Nasibah Almulhim</strong>
           </div>
           <div className="text-[0.78rem] uppercase tracking-[0.14em] text-muted-2">MBA 7111 · Entrepreneurship &amp; Sustainability</div>
         </div>
